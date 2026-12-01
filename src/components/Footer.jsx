@@ -1,29 +1,13 @@
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faGithub,
-  faLinkedin,
-  faFacebook,
-} from "@fortawesome/free-brands-svg-icons";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
-
-const SOCIAL_LINKS = [
-  { icon: faGithub, href: "https://github.com/hodumaitran", label: "GitHub" },
-  {
-    icon: faLinkedin,
-    href: "https://www.linkedin.com/in/mai-tr%C3%A2n-h%E1%BB%93-d%C6%B0-802111313/",
-    label: "LinkedIn",
-  },
-  {
-    icon: faFacebook,
-    href: "https://www.facebook.com/ho.du.mai.tran.2024",
-    label: "Facebook",
-  },
-];
+import { useSite } from "../cms/public/useSite";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export const Footer = () => {
+  const { profile, social } = useSite();
+  const SOCIAL_LINKS = social.filter((x) => x.footer);
   return (
     <footer className="mt-auto border-t border-gray-200 dark:border-gray-800">
       <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
@@ -32,7 +16,7 @@ export const Footer = () => {
           <div className="text-center md:text-left">
             <h3 className="text-xl font-bold text-primary mb-2">Portfolio</h3>
             <p className="text-sm text-secondary">
-              &copy; {CURRENT_YEAR} Hồ Dư Mai Trân. All Rights Reserved.
+              &copy; {CURRENT_YEAR} {profile.name}. All Rights Reserved.
             </p>
           </div>
 
@@ -40,7 +24,7 @@ export const Footer = () => {
           <div className="flex items-center gap-4">
             {SOCIAL_LINKS.map((social) => (
               <motion.a
-                key={social.label}
+                key={`${social.label}-${social.href}`}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -1,9 +1,6 @@
 import { motion } from "framer-motion";
-import { skills } from "../constants";
+import { useSite } from "../cms/public/useSite";
 import { useTheme } from "../contexts/ThemeContext";
-
-const getImage = (fileName) =>
-  new URL(`/src/assets/skills/${fileName}`, import.meta.url).href;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -26,6 +23,7 @@ const itemVariants = {
 
 export const Skill = () => {
   const { darkMode } = useTheme();
+  const { skills } = useSite();
 
   return (
     <section className="py-16 md:py-24">
@@ -55,13 +53,9 @@ export const Skill = () => {
             className="skill-card cursor-pointer w-20 sm:w-24 md:w-28"
           >
             <div className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center">
-              {skill.image ? (
+              {skill.url ? (
                 <img
-                  src={getImage(
-                    darkMode && skill.darkImage
-                      ? skill.darkImage
-                      : skill.image,
-                  )}
+                  src={darkMode && skill.darkUrl ? skill.darkUrl : skill.url}
                   alt={skill.name}
                   loading="lazy"
                   className="w-full h-full object-contain"

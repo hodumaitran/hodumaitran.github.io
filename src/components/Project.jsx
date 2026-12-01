@@ -1,14 +1,11 @@
 import { motion } from "framer-motion";
-import { ProjectData } from "../constants";
+import { useSite } from "../cms/public/useSite";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faExternalLinkAlt,
   faPlay,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
-
-const getImage = (fileName) =>
-  new URL(`/src/assets/project/${fileName}`, import.meta.url).href;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -30,6 +27,7 @@ const itemVariants = {
 };
 
 export const Project = () => {
+  const { projects } = useSite();
   return (
     <section className="py-16 md:py-24">
       <motion.h2
@@ -49,16 +47,16 @@ export const Project = () => {
         whileInView="visible"
         viewport={{ once: true }}
       >
-        {ProjectData.map((project, index) => (
+        {projects.map((project) => (
           <motion.article
-            key={index}
+            key={project.id}
             variants={itemVariants}
             className="group relative bg-white dark:bg-[#1a1a2e] rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 dark:border-gray-800 hover:border-[#667eea]/50"
           >
             {/* Image Container with Overlay */}
             <div className="relative aspect-video overflow-hidden">
               <img
-                src={getImage(project.image)}
+                src={project.image}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 alt={project.title}
                 loading="lazy"
@@ -99,7 +97,7 @@ export const Project = () => {
 
               {/* Role Badges */}
               <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
-                {project.role.map((role, roleIndex) => (
+                {project.roles.map((role, roleIndex) => (
                   <span
                     key={roleIndex}
                     className="text-[10px] sm:text-xs font-semibold px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#667eea]/15 to-[#764ba2]/15 text-[#667eea] dark:text-[#a78bfa] border border-[#667eea]/20"
@@ -111,12 +109,12 @@ export const Project = () => {
 
               {/* Description */}
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mb-3 sm:mb-5 line-clamp-2 sm:line-clamp-3 leading-relaxed">
-                {project.descript}
+                {project.description}
               </p>
 
               {/* Technologies */}
               <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-5">
-                {project.technology.slice(0, 4).map((tech, techIndex) => (
+                {project.technologies.slice(0, 4).map((tech, techIndex) => (
                   <span
                     key={techIndex}
                     className="text-[10px] sm:text-xs font-medium px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
@@ -124,9 +122,9 @@ export const Project = () => {
                     {tech}
                   </span>
                 ))}
-                {project.technology.length > 4 && (
+                {project.technologies.length > 4 && (
                   <span className="text-[10px] sm:text-xs font-medium px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300">
-                    +{project.technology.length - 4}
+                    +{project.technologies.length - 4}
                   </span>
                 )}
               </div>

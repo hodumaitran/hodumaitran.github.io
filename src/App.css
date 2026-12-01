@@ -1,4 +1,10 @@
-@import "tailwindcss";
+/* Scan only the public app's files for utility classes. Without this, Tailwind v4
+   auto-detects every file in the project, so the admin's classes (src/admin,
+   src/cms) would leak into the public stylesheet and bloat it. */
+@import "tailwindcss" source(none);
+@source "./App.jsx";
+@source "./components";
+@source "./constants";
 
 :root {
   /* Modern Color Palette */

@@ -1,6 +1,7 @@
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
+import PropTypes from "prop-types";
 import { Toggle } from "./Toggle";
 import { Link } from "react-scroll";
 import { motion, AnimatePresence } from "framer-motion";
@@ -25,6 +26,12 @@ const NavLink = ({ to, children, onClick }) => (
     {children}
   </Link>
 );
+
+NavLink.propTypes = {
+  to: PropTypes.string.isRequired,
+  children: PropTypes.node,
+  onClick: PropTypes.func,
+};
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

@@ -6,15 +6,12 @@ import {
   faPaperPlane,
   faSpinner,
 } from "@fortawesome/free-solid-svg-icons";
-import {
-  faGithub,
-  faLinkedin,
-  faFacebook,
-} from "@fortawesome/free-brands-svg-icons";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import emailjs from "@emailjs/browser";
+import PropTypes from "prop-types";
+import { useSite } from "../cms/public/useSite";
 
 const contactSchema = z.object({
   name: z
@@ -32,20 +29,6 @@ const contactSchema = z.object({
     .min(10, "Nội dung phải có ít nhất 10 ký tự")
     .max(500, "Nội dung không được quá 500 ký tự"),
 });
-
-const SOCIAL_LINKS = [
-  { icon: faGithub, href: "https://github.com/hodumaitran", label: "GitHub" },
-  {
-    icon: faLinkedin,
-    href: "https://www.linkedin.com/in/mai-tr%C3%A2n-h%E1%BB%93-d%C6%B0-802111313/",
-    label: "LinkedIn",
-  },
-  {
-    icon: faFacebook,
-    href: "https://www.facebook.com/ho.du.mai.tran.2024",
-    label: "Facebook",
-  },
-];
 
 const FormField = ({ label, id, type = "text", register, error, ...props }) => (
   <div>
@@ -80,7 +63,17 @@ const FormField = ({ label, id, type = "text", register, error, ...props }) => (
   </div>
 );
 
+FormField.propTypes = {
+  label: PropTypes.string.isRequired,
+  id: PropTypes.string.isRequired,
+  type: PropTypes.string,
+  register: PropTypes.func.isRequired,
+  error: PropTypes.shape({ message: PropTypes.string }),
+};
+
 export const Contact = () => {
+  const { profile, social } = useSite();
+  const SOCIAL_LINKS = social.filter((x) => x.contact);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
@@ -107,7 +100,7 @@ export const Contact = () => {
         from_email: data.email,
         from_phone: data.phone,
         message: data.message,
-        to_email: "hodumaitran.work@gmail.com",
+        to_email: profile.email,
       };
 
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
@@ -154,10 +147,10 @@ export const Contact = () => {
               Hãy liên hệ với tôi qua email hoặc điền form bên dưới
             </p>
             <a
-              href="mailto:hodumaitran.work@gmail.com"
+              href={`mailto:${profile.email}`}
               className="text-base md:text-lg font-semibold text-primary hover:underline break-all"
             >
-              hodumaitran.work@gmail.com
+              {profile.email}
             </a>
           </div>
 
@@ -238,9 +231,9 @@ export const Contact = () => {
               Hoặc kết nối với tôi qua
             </p>
             <div className="flex justify-center gap-4">
-              {SOCIAL_LINKS.map((social) => (
+              {SOCIAL_LINKS.map((social, index) => (
                 <motion.a
-                  key={social.label}
+                  key={`${social.label}-${index}`}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"

@@ -1,33 +1,17 @@
 import { motion } from "framer-motion";
-import avatar from "/src/assets/image/avatar.jpg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faDownload,
   faEnvelope,
   faMapMarkerAlt,
 } from "@fortawesome/free-solid-svg-icons";
-import {
-  faGithub,
-  faLinkedin,
-  faFacebook,
-} from "@fortawesome/free-brands-svg-icons";
-import cvFile from "/src/assets/file/CV_HoDuMaiTran.pdf";
-
-const SOCIAL_LINKS = [
-  { icon: faGithub, href: "https://github.com/hodumaitran", label: "GitHub" },
-  {
-    icon: faLinkedin,
-    href: "https://www.linkedin.com/in/mai-tr%C3%A2n-h%E1%BB%93-d%C6%B0-802111313/",
-    label: "LinkedIn",
-  },
-  {
-    icon: faFacebook,
-    href: "https://www.facebook.com/ho.du.mai.tran.2024",
-    label: "Facebook",
-  },
-];
+import { useSite } from "../cms/public/useSite";
 
 export const Information = () => {
+  const { profile, social, resumes } = useSite();
+  const heroSocial = social.filter((x) => x.hero);
+  const cv = resumes.find((r) => r.language === "vi") ?? resumes[0];
+  const otherCv = resumes.filter((r) => r !== cv);
   return (
     <section className="py-12 ">
       <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
@@ -51,7 +35,7 @@ export const Information = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Hồ Dư Mai Trân
+            {profile.name}
           </motion.h1>
 
           <motion.h2
@@ -60,7 +44,7 @@ export const Information = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Software Developer
+            {profile.headline}
           </motion.h2>
 
           <motion.p
@@ -69,10 +53,7 @@ export const Information = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Software Developer với hơn 2 năm kinh nghiệm, chuyên về React, React
-            Native, Next.js và WordPress. Đam mê công nghệ, luôn tìm kiếm giải
-            pháp sáng tạo và không ngừng học hỏi để tiến tới mục tiêu trở thành
-            Fullstack Developer.
+            {profile.intro}
           </motion.p>
 
           <motion.div
@@ -82,7 +63,7 @@ export const Information = () => {
             transition={{ duration: 0.6, delay: 0.35 }}
           >
             <FontAwesomeIcon icon={faMapMarkerAlt} className="text-[#667eea]" />
-            <span>Việt Nam</span>
+            <span>{profile.location}</span>
           </motion.div>
 
           <motion.div
@@ -93,10 +74,10 @@ export const Information = () => {
           >
             <FontAwesomeIcon icon={faEnvelope} className="text-[#667eea]" />
             <a
-              href="mailto:hodumaitran.work@gmail.com"
+              href={`mailto:${profile.email}`}
               className="hover:text-[#667eea] transition-colors"
             >
-              hodumaitran.work@gmail.com
+              {profile.email}
             </a>
           </motion.div>
 
@@ -107,20 +88,28 @@ export const Information = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
           >
-            <a
-              href={cvFile}
-              download="CV_HoDuMaiTran.pdf"
-              className="btn-primary"
-            >
-              <FontAwesomeIcon icon={faDownload} />
-              <span>Download CV</span>
-            </a>
+            {cv && (
+              <a
+                href={cv.url}
+                download={`CV_${profile.name.replace(/\s+/g, "")}.pdf`}
+                className="btn-primary"
+              >
+                <FontAwesomeIcon icon={faDownload} />
+                <span>Download CV</span>
+              </a>
+            )}
+            {otherCv.map((r) => (
+              <a key={r.language} href={r.url} download className="btn-primary">
+                <FontAwesomeIcon icon={faDownload} />
+                <span>CV ({r.language.toUpperCase()})</span>
+              </a>
+            ))}
 
             {/* Social Links */}
             <div className="flex items-center gap-3">
-              {SOCIAL_LINKS.map((social, index) => (
+              {heroSocial.map((social, index) => (
                 <motion.a
-                  key={social.label}
+                  key={`${social.label}-${index}`}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -149,9 +138,9 @@ export const Information = () => {
           <div className="relative">
             <div className="avatar-glow rounded-3xl">
               <img
-                src={avatar}
+                src={profile.avatar}
                 className="w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-92 lg:h-92 xl:w-96 xl:h-96 object-cover rounded-3xl"
-                alt="Hồ Dư Mai Trân - Frontend Developer"
+                alt={`${profile.name} - ${profile.headline}`}
               />
             </div>
           </div>

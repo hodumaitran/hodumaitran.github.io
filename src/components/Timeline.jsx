@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { timelineData } from "../constants";
+import { useSite } from "../cms/public/useSite";
 
 export const Timeline = () => {
+  const { timeline: timelineData } = useSite();
   return (
     <section className="py-16 md:py-24">
       <motion.h2

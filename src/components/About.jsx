@@ -1,13 +1,22 @@
 import { motion } from "framer-motion";
-import image from "/src/assets/image/avatar1.jpg";
+import { useSite } from "../cms/public/useSite";
 
-const HIGHLIGHTS = [
-  { number: "2+", label: "Năm kinh nghiệm" },
-  { number: "15+", label: "Dự án hoàn thành" },
-  { number: "3.82", label: "GPA tốt nghiệp" },
-];
+// **bold** inside a paragraph becomes a highlighted span (no HTML is ever rendered).
+const renderInline = (text) =>
+  text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="font-semibold text-primary">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
 
 export const About = () => {
+  const { about } = useSite();
+  const HIGHLIGHTS = about.stats;
+  const image = about.image;
   return (
     <section className="py-16 md:py-24">
       <motion.h2
@@ -17,7 +26,7 @@ export const About = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        Đôi nét về <span className="text-primary">bản thân</span>
+        {about.heading} <span className="text-primary">{about.highlight}</span>
       </motion.h2>
 
       <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center max-w-6xl mx-auto px-2">
@@ -70,36 +79,16 @@ export const About = () => {
           transition={{ duration: 0.8 }}
         >
           <div>
-            <p className="text-sm md:text-base lg:text-lg leading-relaxed text-secondary mb-4 md:mb-6">
-              Tôi là{" "}
-              <span className="font-semibold text-primary">
-                Frontend Developer
-              </span>{" "}
-              có kinh nghiệm tham gia và triển khai các dự án thực tế với React,
-              Next.js, React Native và WordPress. Tôi tập trung xây dựng giao
-              diện responsive, tối ưu hiệu suất và mang lại trải nghiệm tốt cho
-              người dùng.
-            </p>
-
-            <p className="text-sm md:text-base lg:text-lg leading-relaxed text-secondary mb-4 md:mb-6">
-              Bên cạnh Frontend, tôi cũng phát triển kỹ năng{" "}
-              <span className="font-semibold text-primary">
-                Backend với Node.js, NestJS, PostgreSQL, Prisma, Redis và
-                RESTful API
-              </span>
-              , giúp tôi có khả năng tham gia toàn diện hơn vào quá trình phát
-              triển sản phẩm.
-            </p>
-
-            <p className="text-sm md:text-base lg:text-lg leading-relaxed text-secondary">
-              Ngoài lập trình, tôi có kinh nghiệm về{" "}
-              <span className="font-semibold text-primary">
-                WordPress, UI/UX và SEO
-              </span>
-              . Tôi luôn chủ động học hỏi công nghệ mới, cải thiện chất lượng
-              sản phẩm và phối hợp hiệu quả cùng đội ngũ trong quá trình phát
-              triển dự án.
-            </p>
+            {about.paragraphs.map((text, i) => (
+              <p
+                key={i}
+                className={`text-sm md:text-base lg:text-lg leading-relaxed text-secondary ${
+                  i < about.paragraphs.length - 1 ? "mb-4 md:mb-6" : ""
+                }`}
+              >
+                {renderInline(text)}
+              </p>
+            ))}
           </div>
 
           {/* Mobile Stats */}
