@@ -66,8 +66,6 @@ if (!user) {
   console.log("Auth user already exists (password unchanged).");
 }
 
-const { error } = await admin
-  .from("admin_users")
-  .upsert({ user_id: user.id }, { onConflict: "user_id" });
+const { error } = await admin.rpc("provision_admin", { target_user: user.id });
 if (error) fail(error.message);
 console.log(`Administrator ready: ${email}`);
