@@ -1,3 +1,5 @@
+import { useState } from "react";
+import PropTypes from "prop-types";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrophy } from "@fortawesome/free-solid-svg-icons";
@@ -6,6 +8,28 @@ import { useSite } from "../cms/public/useSite";
 const initials = (title) => title.split(/\s+/).slice(-3).map((word) => word[0]).join("").slice(0, 3).toUpperCase();
 const getHighlights = (content = "") => content.split(/\.\s+/).filter(Boolean).slice(0, 3);
 const isCurrentMilestone = (time = "") => /present|hiện tại|nay/i.test(time);
+
+const TimelineNode = ({ item }) => {
+  const [imageFailed, setImageFailed] = useState(false);
+  const showImage = Boolean(item.image) && !imageFailed;
+
+  return (
+    <div className={`experience-node ${showImage ? "has-image" : ""}`} aria-hidden="true">
+      {showImage ? (
+        <img src={item.image} alt="" loading="lazy" onError={() => setImageFailed(true)} />
+      ) : (
+        <span>{initials(item.title)}</span>
+      )}
+    </div>
+  );
+};
+
+TimelineNode.propTypes = {
+  item: PropTypes.shape({
+    image: PropTypes.string,
+    title: PropTypes.string.isRequired,
+  }).isRequired,
+};
 
 export const Timeline = () => {
   const { timeline } = useSite();
@@ -24,7 +48,7 @@ export const Timeline = () => {
           return (
             <motion.article className={`experience-item ${current ? "is-current" : ""}`} key={`${item.title}-${index}`} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.35 }}>
               <div className="experience-time"><span>{item.time}</span>{current && <strong>Hiện tại</strong>}</div>
-              <div className="experience-node" aria-hidden="true"><span>{initials(item.title)}</span></div>
+              <TimelineNode item={item} />
               <div className="experience-main">
                 <div className="experience-label">{current ? "Đang làm việc" : "Cột mốc"}</div>
                 <h3>{item.title}</h3>

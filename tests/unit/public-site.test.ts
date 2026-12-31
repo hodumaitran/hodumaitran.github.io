@@ -52,6 +52,26 @@ describe("normalizeSite", () => {
     expect(site.projects[1].image).toBe("");
   });
 
+  it("restores published timeline media paths for work, education and certificates", () => {
+    const site = normalizeSite({
+      experience: {
+        experiences: [{ company: "Acme", position: "Dev", start_date: "2026-01-01", logo: { path: "logos/acme.svg" } }],
+      },
+      education: {
+        education: [{ institution: "School", degree: "BSc", start_date: "2022-01-01", logo: { path: "logos/school.png" } }],
+      },
+      certificates: {
+        certificates: [{ name: "Cert", issuer: "Issuer", issue_date: "2025-01-01", media: { path: "certificates/cert.png" } }],
+      },
+    });
+
+    expect(site.timeline.map((item) => item.image)).toEqual([
+      "http://127.0.0.1:54321/storage/v1/object/public/media-public/logos/acme.svg",
+      "http://127.0.0.1:54321/storage/v1/object/public/media-public/certificates/cert.png",
+      "http://127.0.0.1:54321/storage/v1/object/public/media-public/logos/school.png",
+    ]);
+  });
+
   it("renders unknown social icons as a generic link and respects the per-place switches", () => {
     const site = normalizeSite({
       contact: { social_links: [{ platform: "Site", icon: "nope", url: "https://x.example", show_in_hero: false, show_in_contact: true, show_in_footer: true }] },

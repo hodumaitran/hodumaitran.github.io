@@ -9,7 +9,7 @@ import cvFallback from "/src/assets/file/CV_HoDuMaiTran.pdf";
 /* ------------------------------------------------------------------ types */
 export interface SiteSkill { id: string | number; name: string; url: string | null; darkUrl: string | null }
 export interface SiteProject { id: string; slug?: string; title: string; roles: string[]; link: string; description: string; technologies: string[]; image: string; category?: string }
-export interface SiteTimelineItem { title: string; content: string; icon: IconDefinition; time: string }
+export interface SiteTimelineItem { title: string; content: string; icon: IconDefinition; time: string; image: string }
 export interface SiteSocial { icon: IconDefinition; href: string; label: string; hero: boolean; contact: boolean; footer: boolean }
 export interface Site {
   profile: { name: string; headline: string; intro: string; location: string; email: string; avatar: string };
@@ -84,7 +84,7 @@ export const FALLBACK: Site = {
     image: new URL(`/src/assets/project/${p.image}`, import.meta.url).href,
     category: getProjectCategory({ title: p.title, technologies: p.technology }),
   })),
-  timeline: timelineData.map((t) => ({ title: t.title, content: t.content, icon: t.icon, time: t.time })),
+  timeline: timelineData.map((t) => ({ title: t.title, content: t.content, icon: t.icon, time: t.time, image: "" })),
   social: [
     { icon: SOCIAL_ICONS.github, href: "https://github.com/hodumaitran", label: "GitHub", hero: true, contact: true, footer: true },
     {
@@ -172,6 +172,7 @@ export function normalizeSite(payload: Json | null | undefined): Site {
       const end = str(e.end_date);
       rows.push({
         title: [str(e.position), str(e.company)].filter(Boolean).join(" - "),
+        image: mUrl(e.logo) ?? "",
         content: str(e.description),
         icon: e.employment_type === "workshop" ? faLaptopCode : faBriefcase,
         time: current ? `${monthYear(start)} - Present` : [...new Set([monthYear(start), monthYear(end)].filter(Boolean))].join(" - "),
@@ -184,6 +185,7 @@ export function normalizeSite(payload: Json | null | undefined): Site {
       const end = str(d.end_date);
       rows.push({
         title: [str(d.degree), str(d.institution)].filter(Boolean).join(" - "),
+        image: mUrl(d.logo) ?? "",
         content: str(d.description),
         icon: end ? faGraduationCap : faBookmark,
         time: [...new Set([monthYear(start), monthYear(end)].filter(Boolean))].join(" - "),
@@ -196,6 +198,7 @@ export function normalizeSite(payload: Json | null | undefined): Site {
       const end = str(a.end_date);
       rows.push({
         title: str(a.title),
+        image: mUrl(a.media) ?? "",
         content: str(a.description),
         icon: faTrophy,
         time: [monthYear(start), monthYear(end)].filter(Boolean).join(" - "),
@@ -207,6 +210,7 @@ export function normalizeSite(payload: Json | null | undefined): Site {
       const date = str(c.issue_date);
       rows.push({
         title: str(c.name),
+        image: mUrl(c.media) ?? "",
         content: [str(c.issuer), c.credential_id ? `ID: ${str(c.credential_id)}` : ""].filter(Boolean).join(" · "),
         icon: faTrophy,
         time: monthYear(date),
@@ -216,7 +220,7 @@ export function normalizeSite(payload: Json | null | undefined): Site {
     }
     // newest first; a missing date sorts last
     rows.sort((a, b) => b.key.localeCompare(a.key) || b.start.localeCompare(a.start));
-    site.timeline = rows.map(({ title, content, icon, time }) => ({ title, content, icon, time }));
+    site.timeline = rows.map(({ title, content, icon, time, image }) => ({ title, content, icon, time, image }));
   }
 
   const contact = p.contact as Json | undefined;
