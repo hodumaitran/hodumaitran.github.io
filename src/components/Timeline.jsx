@@ -50,7 +50,6 @@ export const Timeline = () => {
               <div className="experience-time"><span>{item.time}</span>{current && <strong>Hiện tại</strong>}</div>
               <TimelineNode item={item} />
               <div className="experience-main">
-                <div className="experience-label">{current ? "Đang làm việc" : "Cột mốc"}</div>
                 <h3>{item.title}</h3>
                 <ul className="experience-highlights">{getHighlights(item.content).map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
               </div>
