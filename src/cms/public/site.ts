@@ -1,13 +1,14 @@
 import { faBookmark, faBriefcase, faGraduationCap, faLaptopCode, faTrophy, type IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import { ProjectData, skills as staticSkills, timelineData } from "../../constants";
 import { skillIconUrls, SOCIAL_ICONS } from "./icons";
+import { getProjectCategory, slugifyProject } from "../../data/projectDetails";
 import avatarFallback from "/src/assets/image/avatar.jpg";
 import aboutFallback from "/src/assets/image/avatar1.jpg";
 import cvFallback from "/src/assets/file/CV_HoDuMaiTran.pdf";
 
 /* ------------------------------------------------------------------ types */
 export interface SiteSkill { id: string | number; name: string; url: string | null; darkUrl: string | null }
-export interface SiteProject { id: string; title: string; roles: string[]; link: string; description: string; technologies: string[]; image: string }
+export interface SiteProject { id: string; slug?: string; title: string; roles: string[]; link: string; description: string; technologies: string[]; image: string; category?: string }
 export interface SiteTimelineItem { title: string; content: string; icon: IconDefinition; time: string }
 export interface SiteSocial { icon: IconDefinition; href: string; label: string; hero: boolean; contact: boolean; footer: boolean }
 export interface Site {
@@ -30,6 +31,7 @@ export const mediaUrl = (path: string | null | undefined): string | null =>
 
 type Json = Record<string, unknown>;
 const str = (v: unknown, d = ""): string => (typeof v === "string" ? v : d);
+const normalizeBranding = (value: string): string => value.replace(/Frontend Developer/gi, "Full-Stack Developer").replace(/Fullstack Developer/g, "Full-Stack Developer");
 const arr = <T = Json>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 const mUrl = (m: unknown, fallback: string | null = null) => mediaUrl((m as { path?: string } | null)?.path) ?? fallback;
 
@@ -43,9 +45,9 @@ const monthYear = (iso: unknown): string => {
 export const FALLBACK: Site = {
   profile: {
     name: "Hồ Dư Mai Trân",
-    headline: "Software Developer",
+    headline: "Software Engineer | Building web, mobile & AI-powered products",
     intro:
-      "Software Developer với hơn 2 năm kinh nghiệm, chuyên về React, React Native, Next.js và WordPress. Đam mê công nghệ, luôn tìm kiếm giải pháp sáng tạo và không ngừng học hỏi để tiến tới mục tiêu trở thành Fullstack Developer.",
+      "Full-Stack Developer với hơn 2 năm kinh nghiệm, chuyên về React, React Native, Next.js, Node.js và WordPress. Mình thích biến bài toán vận hành thành sản phẩm rõ ràng, dễ dùng và có thể bảo trì.",
     location: "Việt Nam",
     email: "hodumaitran.work@gmail.com",
     avatar: avatarFallback,
@@ -54,8 +56,8 @@ export const FALLBACK: Site = {
     heading: "Đôi nét về",
     highlight: "bản thân",
     paragraphs: [
-      "Tôi là **Frontend Developer** có kinh nghiệm tham gia và triển khai các dự án thực tế với React, Next.js, React Native và WordPress. Tôi tập trung xây dựng giao diện responsive, tối ưu hiệu suất và mang lại trải nghiệm tốt cho người dùng.",
-      "Bên cạnh Frontend, tôi cũng phát triển kỹ năng **Backend với Node.js, NestJS, PostgreSQL, Prisma, Redis và RESTful API**, giúp tôi có khả năng tham gia toàn diện hơn vào quá trình phát triển sản phẩm.",
+      "Tôi là **Full-Stack Developer** có kinh nghiệm tham gia và triển khai các dự án thực tế với React, Next.js, React Native và WordPress. Tôi tập trung xây dựng giao diện responsive, tối ưu hiệu suất và mang lại trải nghiệm tốt cho người dùng.",
+      "Mình phát triển cả **Backend với Node.js, NestJS, PostgreSQL, Prisma, Redis và REST API**, nên có thể tham gia xuyên suốt từ mô hình dữ liệu, quyền truy cập đến giao diện và triển khai sản phẩm.",
       "Ngoài lập trình, tôi có kinh nghiệm về **WordPress, UI/UX và SEO**. Tôi luôn chủ động học hỏi công nghệ mới, cải thiện chất lượng sản phẩm và phối hợp hiệu quả cùng đội ngũ trong quá trình phát triển dự án.",
     ],
     image: aboutFallback,
@@ -73,12 +75,14 @@ export const FALLBACK: Site = {
   })),
   projects: ProjectData.map((p, i) => ({
     id: String(i),
+    slug: slugifyProject(p.title),
     title: p.title,
     roles: p.role,
     link: p.link,
     description: p.descript,
     technologies: p.technology,
     image: new URL(`/src/assets/project/${p.image}`, import.meta.url).href,
+    category: getProjectCategory({ title: p.title, technologies: p.technology }),
   })),
   timeline: timelineData.map((t) => ({ title: t.title, content: t.content, icon: t.icon, time: t.time })),
   social: [
@@ -106,8 +110,8 @@ export function normalizeSite(payload: Json | null | undefined): Site {
   if (profile) {
     site.profile = {
       name: str(profile.full_name ?? profile.display_name),
-      headline: str(profile.headline),
-      intro: str(profile.intro),
+      headline: normalizeBranding(str(profile.headline)),
+      intro: normalizeBranding(str(profile.intro)),
       location: str(profile.location),
       email: str(profile.contact_email, FALLBACK.profile.email),
       avatar: mUrl(profile.avatar, FALLBACK.profile.avatar)!,
@@ -119,7 +123,7 @@ export function normalizeSite(payload: Json | null | undefined): Site {
     site.about = {
       heading: str(about.heading),
       highlight: str(about.heading_highlight),
-      paragraphs: str(about.biography).split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean),
+      paragraphs: str(about.biography).split(/\n\s*\n/).map((s) => normalizeBranding(s.trim())).filter(Boolean),
       image: mUrl(about.image, FALLBACK.about.image)!,
       stats: arr<Json>(about.achievements).map((a) => ({ number: str(a.value), label: str(a.label) })),
     };
@@ -144,12 +148,14 @@ export function normalizeSite(payload: Json | null | undefined): Site {
   if (projects) {
     site.projects = arr<Json>(projects.projects).map((x) => ({
       id: str(x.slug),
+      slug: str(x.slug),
       title: str(x.title),
       roles: arr<string>(x.roles),
       link: str(x.live_url ?? x.demo_url ?? x.repo_url),
       description: str(x.short_description),
       technologies: arr<string>(x.technologies),
       image: mUrl(x.thumbnail) ?? mUrl(x.cover) ?? "",
+      category: getProjectCategory({ title: str(x.title), technologies: arr<string>(x.technologies) }),
     }));
   }
 

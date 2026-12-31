@@ -1,83 +1,35 @@
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faTrophy } from "@fortawesome/free-solid-svg-icons";
 import { useSite } from "../cms/public/useSite";
 
+const initials = (title) => title.split(/\s+/).slice(-3).map((word) => word[0]).join("").slice(0, 3).toUpperCase();
+const getHighlights = (content = "") => content.split(/\.\s+/).filter(Boolean).slice(0, 3);
+
 export const Timeline = () => {
-  const { timeline: timelineData } = useSite();
+  const { timeline } = useSite();
+  const awards = timeline.filter((item) => item.title.toLowerCase().includes("hackathon") || item.icon === faTrophy);
+  const experiences = timeline.filter((item) => !awards.includes(item));
+
   return (
-    <section className="py-16 md:py-24">
-      <motion.h2
-        className="section-title"
-        initial={{ opacity: 0, y: -30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        Hành trình <span className="text-primary">của tôi</span>
-      </motion.h2>
-
-      <div className="relative max-w-4xl mx-auto">
-        {/* Timeline Line */}
-        <div className="timeline-line hidden lg:block" />
-
-        {/* Timeline Items */}
-        <div className="space-y-8 lg:space-y-12">
-          {timelineData.map((item, index) => (
-            <motion.div
-              key={index}
-              className={`relative flex items-center ${
-                index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-            >
-              {/* Icon - Desktop Only */}
-              <div className="timeline-icon !hidden lg:!flex">
-                <FontAwesomeIcon icon={item.icon} />
-              </div>
-
-              {/* Card */}
-              <div
-                className={`w-full lg:w-[calc(50%-40px)] ${
-                  index % 2 === 0 ? "lg:pr-8" : "lg:pl-8"
-                }`}
-              >
-                <div className="timeline-card">
-                  {/* Mobile Icon + Content wrapper */}
-                  <div className="flex gap-4 lg:block">
-                    {/* Mobile Icon */}
-                    <div className="lg:hidden flex-shrink-0 w-10 h-10 bg-gradient-to-br from-[#667eea] to-[#764ba2] rounded-full flex items-center justify-center text-white text-sm shadow-lg">
-                      <FontAwesomeIcon icon={item.icon} />
-                    </div>
-
-                    <div className="flex-1">
-                      {/* Time Badge */}
-                      <span className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-gradient-to-r from-[#667eea]/10 to-[#764ba2]/10 text-[#667eea] mb-3">
-                        {item.time}
-                      </span>
-
-                      {/* Title */}
-                      <h3 className="text-lg font-semibold mb-2 leading-tight">
-                        {item.title}
-                      </h3>
-
-                      {/* Content */}
-                      <p className="text-sm text-secondary leading-relaxed">
-                        {item.content}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Spacer for alternating layout */}
-              <div className="hidden lg:block lg:w-[calc(50%-40px)]" />
-            </motion.div>
-          ))}
-        </div>
+    <section className="section-space" aria-labelledby="journey-title">
+      <div className="section-heading-row">
+        <div><p className="section-eyebrow">Experience &amp; learning</p><h2 id="journey-title" className="section-heading">Hành trình <span className="text-primary">đã đi qua</span></h2></div>
+        <p className="section-note">Những môi trường giúp mình học cách đưa code đến gần hơn với nhu cầu thật của người dùng.</p>
       </div>
+      <div className="experience-list">
+        {experiences.map((item, index) => (
+          <motion.article className="experience-item" key={`${item.title}-${index}`} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.35 }}>
+            <div className="company-mark" aria-hidden="true">{initials(item.title)}</div>
+            <div className="experience-main">
+              <div className="experience-meta"><span>{item.time}</span><span className="experience-dot" /></div>
+              <h3>{item.title}</h3>
+              <ul className="experience-highlights">{getHighlights(item.content).map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+      {awards.length > 0 && <div className="awards-block"><div className="section-eyebrow">Recognition</div><div className="awards-grid">{awards.map((award, index) => <article className="award-card" key={`${award.title}-${index}`}><div className="award-icon"><FontAwesomeIcon icon={faTrophy} /></div><div><span>{award.time}</span><h3>{award.title}</h3><p>{award.content}</p></div></article>)}</div></div>}
     </section>
   );
 };

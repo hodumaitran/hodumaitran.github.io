@@ -30,7 +30,7 @@ export function DialogContent({ title, description, children, footer, className,
       <D.Content
         onCloseAutoFocus={onCloseAutoFocus}
         className={cn(
-          "anim-pop fixed left-1/2 top-1/2 z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col rounded-lg border border-zinc-200 bg-white shadow-xl",
+          "anim-pop fixed left-1/2 top-1/2 z-50 flex max-h-[min(90vh,48rem)] w-[calc(100vw-1rem)] max-w-md min-w-0 -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-xl sm:w-[calc(100vw-2rem)]",
           className,
         )}
       >
@@ -50,7 +50,7 @@ export function DialogContent({ title, description, children, footer, className,
             <X aria-hidden className="h-4 w-4" />
           </D.Close>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3 text-[13px] text-zinc-800 empty:hidden">{children}</div>
+        <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-3 text-[13px] text-zinc-800 empty:hidden">{children}</div>
         {footer && <div className="flex justify-end gap-2 border-t border-zinc-200 bg-zinc-50 px-4 py-2.5">{footer}</div>}
       </D.Content>
     </D.Portal>

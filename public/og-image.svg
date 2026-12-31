@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c1328"/><stop offset="1" stop-color="#1d2850"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a99cff"/><stop offset="1" stop-color="#6d5ce7"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1030" cy="100" r="240" fill="#8f7cff" opacity=".12"/><circle cx="170" cy="560" r="260" fill="#6d5ce7" opacity=".1"/>
+  <text x="100" y="180" fill="#a99cff" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5">PORTFOLIO · 2026</text>
+  <text x="100" y="300" fill="#f4f5ff" font-family="Arial, sans-serif" font-size="84" font-weight="800">Mai Trân.</text>
+  <rect x="104" y="335" width="470" height="6" rx="3" fill="url(#accent)"/>
+  <text x="100" y="405" fill="#dfe3f7" font-family="Arial, sans-serif" font-size="32">Full-Stack Developer · Software Engineer</text>
+  <text x="100" y="465" fill="#aeb6ce" font-family="Arial, sans-serif" font-size="23">Web · Mobile · AI-powered products</text>
+</svg>

@@ -2,82 +2,42 @@ import { motion } from "framer-motion";
 import { useSite } from "../cms/public/useSite";
 import { useTheme } from "../contexts/ThemeContext";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
-};
+const GROUPS = [
+  { title: "Frontend", lead: ["Next.js", "React", "React Native"], names: ["HTML", "CSS/SCSS", "JavaScript", "TypeScript", "Tailwind CSS", "Redux", "React Hook Form"] },
+  { title: "Backend", lead: ["NestJS", "REST API"], names: ["Node.js", "Prisma ORM", "Firebase"] },
+  { title: "Database", lead: ["PostgreSQL", "MySQL"], names: ["MongoDB", "Redis"] },
+  { title: "DevOps & Tools", lead: ["Git/GitHub", "Docker"], names: ["Postman", "Figma", "WordPress", "SEO"] },
+  { title: "AI", lead: ["Gemini API"], names: ["Computer Vision", "LangChain", "AssemblyAI API"] },
+];
 
 export const Skill = () => {
   const { darkMode } = useTheme();
   const { skills } = useSite();
+  const findSkill = (name) => skills.find((skill) => skill.name.toLowerCase() === name.toLowerCase());
 
   return (
-    <section className="py-16 md:py-24">
-      <motion.h2
-        className="section-title"
-        initial={{ opacity: 0, y: -30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        Kỹ năng & <span className="text-primary">Công nghệ</span>
-      </motion.h2>
-
-      <motion.div
-        className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto px-2"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        {skills.map((skill) => (
-          <motion.div
-            key={skill.id}
-            variants={itemVariants}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="skill-card cursor-pointer w-20 sm:w-24 md:w-28"
-          >
-            <div className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center">
-              {skill.url ? (
-                <img
-                  src={darkMode && skill.darkUrl ? skill.darkUrl : skill.url}
-                  alt={skill.name}
-                  loading="lazy"
-                  className="w-full h-full object-contain"
-                />
-              ) : (
-                <span
-                  aria-hidden="true"
-                  className="flex w-full h-full items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800 text-xs font-bold text-primary"
-                >
-                  {skill.name
-                    .split(/\s+/)
-                    .map((word) => word[0])
-                    .join("")}
-                </span>
-              )}
+    <section className="section-space" aria-labelledby="skills-title">
+      <div className="section-heading-row">
+        <div>
+          <p className="section-eyebrow">The stack behind the work</p>
+          <h2 id="skills-title" className="section-heading">Stack mình <span className="text-primary">dùng hằng ngày</span></h2>
+        </div>
+        <p className="section-note">Ưu tiên những công cụ giúp sản phẩm chạy ổn định, dễ mở rộng và dễ bàn giao.</p>
+      </div>
+      <div className="skill-groups">
+        {GROUPS.map((group, index) => (
+          <motion.article className="skill-group" key={group.title} whileHover={{ y: -3 }}>
+            <div className="skill-group-heading"><span className="skill-index">0{index + 1}</span><h3>{group.title}</h3></div>
+            <div className="lead-stack">{group.lead.map((name) => <strong key={name}>{name}</strong>)}</div>
+            <div className="skill-tags">
+              {group.names.map((name) => {
+                const skill = findSkill(name);
+                return <span className="skill-tag" key={name}>{skill?.url && <img src={darkMode && skill.darkUrl ? skill.darkUrl : skill.url} alt="" />} {name}</span>;
+              })}
             </div>
-            <span className="text-sm font-medium text-center text-secondary">
-              {skill.name}
-            </span>
-          </motion.div>
+          </motion.article>
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 };

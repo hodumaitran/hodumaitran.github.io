@@ -1,11 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faHeart,
-  faPaperPlane,
-  faSpinner,
-} from "@fortawesome/free-solid-svg-icons";
+import { faHeart, faPaperPlane, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -14,258 +10,59 @@ import PropTypes from "prop-types";
 import { useSite } from "../cms/public/useSite";
 
 const contactSchema = z.object({
-  name: z
-    .string()
-    .min(2, "Tên phải có ít nhất 2 ký tự")
-    .max(50, "Tên không được quá 50 ký tự"),
-  phone: z
-    .string()
-    .min(10, "Số điện thoại phải có ít nhất 10 số")
-    .max(11, "Số điện thoại không được quá 11 số")
-    .regex(/^[0-9]+$/, "Số điện thoại chỉ được chứa số"),
-  email: z.string().email("Email không hợp lệ"),
-  message: z
-    .string()
-    .min(10, "Nội dung phải có ít nhất 10 ký tự")
-    .max(500, "Nội dung không được quá 500 ký tự"),
+  name: z.string().trim().min(2, "Tên phải có ít nhất 2 ký tự").max(50, "Tên không được quá 50 ký tự"),
+  email: z.string().trim().email("Email không hợp lệ"),
+  message: z.string().trim().min(10, "Nội dung phải có ít nhất 10 ký tự").max(500, "Nội dung không được quá 500 ký tự"),
 });
 
-const FormField = ({ label, id, type = "text", register, error, ...props }) => (
-  <div>
-    <label htmlFor={id} className="block mb-2 font-medium text-sm">
-      {label} <span className="text-red-500">*</span>
-    </label>
-    {type === "textarea" ? (
-      <textarea
-        id={id}
-        {...register(id)}
-        className="form-input resize-none"
-        {...props}
-      />
-    ) : (
-      <input
-        type={type}
-        id={id}
-        {...register(id)}
-        className="form-input"
-        {...props}
-      />
-    )}
-    {error && (
-      <motion.p
-        initial={{ opacity: 0, y: -5 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-red-500 text-sm mt-1"
-      >
-        {error.message}
-      </motion.p>
-    )}
-  </div>
-);
-
-FormField.propTypes = {
-  label: PropTypes.string.isRequired,
-  id: PropTypes.string.isRequired,
-  type: PropTypes.string,
-  register: PropTypes.func.isRequired,
-  error: PropTypes.shape({ message: PropTypes.string }),
+const FormField = ({ label, id, type = "text", register, error, ...props }) => {
+  const errorId = `${id}-error`;
+  const common = { id, "aria-required": true, "aria-invalid": Boolean(error), "aria-describedby": error ? errorId : undefined, ...register(id), ...props };
+  return <div className="contact-field"><label htmlFor={id}>{label} <span className="required-mark" aria-hidden="true">*</span></label>{type === "textarea" ? <textarea {...common} className="form-input resize-none" /> : <input {...common} type={type} className="form-input" />}{error && <motion.p id={errorId} role="alert" className="field-error" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>{error.message}</motion.p>}</div>;
 };
+
+FormField.propTypes = { label: PropTypes.string.isRequired, id: PropTypes.string.isRequired, type: PropTypes.string, register: PropTypes.func.isRequired, error: PropTypes.shape({ message: PropTypes.string }) };
 
 export const Contact = () => {
   const { profile, social } = useSite();
-  const SOCIAL_LINKS = social.filter((x) => x.contact);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm({
-    resolver: zodResolver(contactSchema),
-  });
+  const hasEmailJsConfig = Boolean(import.meta.env.VITE_EMAILJS_SERVICE_ID && import.meta.env.VITE_EMAILJS_TEMPLATE_ID && import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
+  const { register, handleSubmit, formState: { errors }, reset } = useForm({ resolver: zodResolver(contactSchema), mode: "onBlur" });
 
   const onSubmit = async (data) => {
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
+    if (!hasEmailJsConfig) {
+      setSubmitStatus({ type: "info", message: "Form gửi tự động đang tạm tắt. Vui lòng dùng email bên dưới để liên hệ trực tiếp." });
+      return;
+    }
+    if (isSubmitting) return;
+    setIsSubmitting(true); setSubmitStatus(null);
     try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-      const templateParams = {
-        from_name: data.name,
-        from_email: data.email,
-        from_phone: data.phone,
-        message: data.message,
-        to_email: profile.email,
-      };
-
-      await emailjs.send(serviceId, templateId, templateParams, publicKey);
-
-      setSubmitStatus({
-        type: "success",
-        message: "Gửi tin nhắn thành công! Cảm ơn bạn đã liên hệ.",
-      });
+      await emailjs.send(import.meta.env.VITE_EMAILJS_SERVICE_ID, import.meta.env.VITE_EMAILJS_TEMPLATE_ID, { from_name: data.name, from_email: data.email, message: data.message, to_email: profile.email }, import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
+      setSubmitStatus({ type: "success", message: "Gửi tin nhắn thành công. Cảm ơn bạn đã liên hệ!" });
       reset();
     } catch (error) {
-      console.error("Error sending email:", error);
-      setSubmitStatus({
-        type: "error",
-        message: "Có lỗi xảy ra khi gửi tin nhắn. Vui lòng thử lại sau.",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+      console.error("Contact form failed", error);
+      setSubmitStatus({ type: "error", message: "Không gửi được tin nhắn lúc này. Vui lòng dùng email trực tiếp bên dưới." });
+    } finally { setIsSubmitting(false); }
   };
 
   return (
-    <section className="py-16 md:py-24">
-      <motion.h2
-        className="section-title"
-        initial={{ opacity: 0, y: -30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        Liên hệ <span className="text-primary">với tôi</span>
-      </motion.h2>
-
-      <div className="max-w-2xl mx-auto px-2">
-        <motion.div
-          className="glass-card p-4 sm:p-6 md:p-8"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          {/* Email Display */}
-          <div className="text-center mb-6 md:mb-8">
-            <p className="text-secondary mb-3 md:mb-4 text-sm md:text-base">
-              Hãy liên hệ với tôi qua email hoặc điền form bên dưới
-            </p>
-            <a
-              href={`mailto:${profile.email}`}
-              className="text-base md:text-lg font-semibold text-primary hover:underline break-all"
-            >
-              {profile.email}
-            </a>
-          </div>
-
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-            <div className="grid sm:grid-cols-2 gap-5">
-              <FormField
-                label="Tên"
-                id="name"
-                register={register}
-                error={errors.name}
-                placeholder="Nhập tên của bạn"
-              />
-              <FormField
-                label="Số điện thoại"
-                id="phone"
-                type="tel"
-                register={register}
-                error={errors.phone}
-                placeholder="Nhập số điện thoại"
-              />
-            </div>
-
-            <FormField
-              label="Email"
-              id="email"
-              type="email"
-              register={register}
-              error={errors.email}
-              placeholder="Nhập email của bạn"
-            />
-
-            <FormField
-              label="Nội dung"
-              id="message"
-              type="textarea"
-              register={register}
-              error={errors.message}
-              rows="5"
-              placeholder="Nhập nội dung tin nhắn của bạn"
-            />
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full btn-primary justify-center disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
-            >
-              {isSubmitting ? (
-                <>
-                  <FontAwesomeIcon icon={faSpinner} className="animate-spin" />
-                  <span>Đang gửi...</span>
-                </>
-              ) : (
-                <>
-                  <FontAwesomeIcon icon={faPaperPlane} />
-                  <span>Gửi tin nhắn</span>
-                </>
-              )}
-            </button>
-
-            {submitStatus && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={`p-4 rounded-xl text-center ${
-                  submitStatus.type === "success"
-                    ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                    : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
-                }`}
-              >
-                {submitStatus.message}
-              </motion.div>
-            )}
-          </form>
-
-          {/* Social Links */}
-          <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
-            <p className="text-center text-secondary mb-4">
-              Hoặc kết nối với tôi qua
-            </p>
-            <div className="flex justify-center gap-4">
-              {SOCIAL_LINKS.map((social, index) => (
-                <motion.a
-                  key={`${social.label}-${index}`}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon"
-                  aria-label={social.label}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <FontAwesomeIcon icon={social.icon} className="text-lg" />
-                </motion.a>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Thank You Message */}
-        <motion.div
-          className="flex justify-center items-center gap-2 mt-8"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <p className="text-secondary">Cảm ơn bạn đã xem đến đây nhé</p>
-          <motion.span
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ repeat: Infinity, duration: 1 }}
-          >
-            <FontAwesomeIcon icon={faHeart} className="text-red-500" />
-          </motion.span>
-        </motion.div>
+    <section className="section-space contact-section" aria-labelledby="contact-title">
+      <div className="section-heading-row"><div><p className="section-eyebrow">Open to a good conversation</p><h2 id="contact-title" className="section-heading">Liên hệ <span className="text-primary">với mình</span></h2></div><p className="section-note">Nếu bạn có một sản phẩm cần xây dựng hoặc một bài toán kỹ thuật đáng đào sâu, hãy gửi mình vài dòng.</p></div>
+      <div className="contact-card glass-card">
+        <p className="contact-fallback">Email trực tiếp: <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        {!hasEmailJsConfig && <p className="contact-config-note" role="status">Form tự động chưa được cấu hình trên môi trường này.</p>}
+        <form onSubmit={handleSubmit(onSubmit)} noValidate>
+          <FormField label="Tên" id="name" register={register} error={errors.name} placeholder="Tên của bạn" autoComplete="name" />
+          <FormField label="Email" id="email" type="email" register={register} error={errors.email} placeholder="you@example.com" autoComplete="email" />
+          <FormField label="Nội dung" id="message" type="textarea" register={register} error={errors.message} rows="5" placeholder="Bạn muốn trao đổi điều gì?" />
+          <button type="submit" disabled={isSubmitting} className="btn-primary contact-submit">{isSubmitting ? <><FontAwesomeIcon icon={faSpinner} spin aria-hidden="true" /> Đang gửi…</> : <><FontAwesomeIcon icon={faPaperPlane} aria-hidden="true" /> Gửi tin nhắn</>}</button>
+          {submitStatus && <p className={`form-status form-status-${submitStatus.type}`} role="status">{submitStatus.message}</p>}
+        </form>
+        <div className="contact-socials"><span>Kết nối khác</span>{social.filter((item) => item.contact).map((item) => <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label={item.label}><FontAwesomeIcon icon={item.icon} aria-hidden="true" /></a>)}</div>
       </div>
+      <p className="contact-thanks">Cảm ơn bạn đã xem đến đây <FontAwesomeIcon icon={faHeart} className="text-red-500" aria-hidden="true" /></p>
     </section>
   );
 };

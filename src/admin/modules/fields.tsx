@@ -42,9 +42,10 @@ function Tags({ f, field }: { f: Field; field: FieldRenderProps }) {
           ))}
         </ul>
       )}
-      <div className="flex gap-2">
+      <div className="flex min-w-0 gap-2">
         <Input
           id={field.id}
+          className="min-w-0 flex-1"
           value={draft}
           placeholder={f.placeholder ?? "Type a name, press Enter"}
           aria-describedby={field.inputProps["aria-describedby"]}

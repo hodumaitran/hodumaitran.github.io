@@ -14,7 +14,7 @@ export const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           {/* Logo & Copyright */}
           <div className="text-center md:text-left">
-            <h3 className="text-xl font-bold text-primary mb-2">Portfolio</h3>
+            <h3 className="text-xl font-bold text-primary mb-2">Mai Trân.</h3>
             <p className="text-sm text-secondary">
               &copy; {CURRENT_YEAR} {profile.name}. All Rights Reserved.
             </p>

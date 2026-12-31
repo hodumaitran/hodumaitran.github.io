@@ -54,7 +54,7 @@ export const timelineData = [
     index: 2,
     title: "Golden Bee IT Solutions Co., Ltd",
     content:
-      "Đơn vị tiên phong trong lĩnh vực chuyển đổi số tại Việt Nam. Chuyên cung cấp dịch vụ thiết kế website, phát triển mobile app, SEO và các giải pháp công nghệ toàn diện cho doanh nghiệp. Với hệ thống 4 chi nhánh tại TPHCM và Cần Thơ, https://goldenbeeltd.vn/",
+      "Phát triển và bảo trì các website WordPress; tham gia xây dựng LMS/HRM, REST API và ứng dụng React Native. Phạm vi công việc gồm phân quyền RBAC, PostgreSQL/Prisma/Redis, tích hợp dịch vụ và đưa các thay đổi lên production.",
     icon: faBriefcase,
     time: "01/2025 - 02/2026",
   },
@@ -104,7 +104,7 @@ export const ProjectData = [
   {
     image: "17.png",
     title: "VLS Academy - Learning Management System",
-    role: ["Fullstack Developer"],
+    role: ["Full-Stack Developer"],
     link: "https://vlsacademy.vn/",
     descript:
       "Nền tảng LMS hỗ trợ quản lý và kinh doanh khóa học trực tuyến, bao gồm xác thực và phân quyền người dùng, quản lý khóa học, chương và bài học, học video, giỏ hàng, đơn hàng, thanh toán trực tuyến và hệ thống quản trị.",
@@ -132,9 +132,9 @@ export const ProjectData = [
       "Ứng dụng Bổ Túc Lái Xe Golden Bee là cầu nối công nghệ trực tiếp từ Trung tâm Đào tạo và Bổ túc Lái xe Golden Bee – đơn vị uy tín hàng đầu tại TP. Hồ Chí Minh, Cần Thơ và các tỉnh lân cận (Bình Dương, Tây Ninh). Với cam kết mang đến giải pháp đào tạo thông minh.",
     technology: [
       "React Native",
-      "Tailwind",
-      "typeScript",
-      "javaScript",
+      "Tailwind CSS",
+      "TypeScript",
+      "JavaScript",
       "React Navigation",
       "React Query",
     ],
@@ -142,14 +142,14 @@ export const ProjectData = [
   {
     image: "1.png",
     title:
-      "Hệ thống hỗ trợ khám sàn lọc bệnh tích hợp trí tuệ nhân tạo - Pharmartist",
-    role: ["Fullstack Developer"],
+      "Hệ thống hỗ trợ khám sàng lọc bệnh tích hợp trí tuệ nhân tạo - Pharmartist",
+    role: ["Full-Stack Developer"],
     link: "https://vimeo.com/1061162812?share=copy",
     descript:
-      "Pharmartist là hệ thống hỗ trợ khám sàn lọc được xây dựng nhằm hỗ trợ đội ngũ y bác sĩ tại bệnh viện, tiết kiệm thời gian",
+      "Pharmartist là hệ thống hỗ trợ khám sàng lọc được xây dựng nhằm hỗ trợ đội ngũ y bác sĩ tại bệnh viện, tiết kiệm thời gian.",
     technology: [
-      "ReactJs",
-      "NodeJs",
+      "React.js",
+      "Node.js",
       "Express",
       "MongoDB",
       "Gemini API",
@@ -165,89 +165,89 @@ export const ProjectData = [
     link: "https://zalo.me/s/571631299348323199/",
     descript:
       "Ứng dụng mini trên Zalo, bao gồm quản lý thông tin học sinh, thời khóa biểu, điểm số, xin nghỉ phép, đăng ký khóa học, xe bus, ăn uống, thông báo và nhắn tin trực tiếp phụ huynh – giáo viên.",
-    technology: ["Zalo Mini App", "ReactJs", "Tailwind", "React Hook Form"],
+    technology: ["Zalo Mini App", "React.js", "Tailwind CSS", "React Hook Form"],
   },
   {
     image: "7.png",
     title: "THS Pickleball",
-    role: ["Frontend Developer", "Wordpress"],
+    role: ["Frontend Developer", "WordPress"],
     link: "http://khoacuamekhach.space/",
     descript:
-      "Website giới thiệu và đặt lịch cho bộ môn Pickleball, tích hợp các chức năng quản lý nội dung bằng Wordpress.",
-    technology: ["Wordpress", "Tailwind", "PHP", "JavaScript"],
+      "Website giới thiệu và đặt lịch cho bộ môn Pickleball, tích hợp các chức năng quản lý nội dung bằng WordPress.",
+    technology: ["WordPress", "Tailwind CSS", "PHP", "JavaScript"],
   },
   {
     image: "2.png",
     title: "Thực Dưỡng Thiên Minh",
-    role: ["Frontend Developer", "Wordpress"],
+    role: ["Frontend Developer", "WordPress"],
     link: "https://thucduongthanhminh.com/",
     descript:
       "Website giới thiệu và bán sản phẩm thực dưỡng, tối ưu trải nghiệm người dùng với thiết kế hiện đại.",
-    technology: ["Wordpress", "Tailwind", "PHP", "JavaScript"],
+    technology: ["WordPress", "Tailwind CSS", "PHP", "JavaScript"],
   },
   {
     image: "3.png",
     title: "2H Local Home",
-    role: ["Frontend Developer", "Wordpress"],
+    role: ["Frontend Developer", "WordPress"],
     link: "https://zfigoodmeals.com/",
     descript:
-      "Website giới thiệu dịch vụ và sản phẩm của 2H Local Home, xây dựng trên nền tảng Wordpress với giao diện tùy chỉnh.",
-    technology: ["Wordpress", "Tailwind", "PHP", "JavaScript"],
+      "Website giới thiệu dịch vụ và sản phẩm của 2H Local Home, xây dựng trên nền tảng WordPress với giao diện tùy chỉnh.",
+    technology: ["WordPress", "Tailwind CSS", "PHP", "JavaScript"],
   },
   {
     image: "6.png",
     title: "Bổ túc lái xe 247",
-    role: ["Frontend Developer", "Design Figma", "Wordpress"],
+    role: ["Frontend Developer", "Design Figma", "WordPress"],
     link: "https://kienthuclaixe.com/",
     descript:
       "Website giới thiệu dịch vụ đào tạo lái xe và các khóa học liên quan, tích hợp hệ thống quản lý khóa học và đăng ký trực tuyến.",
-    technology: ["Wordpress", "PHP", "Bootstrap", "Figma"],
+    technology: ["WordPress", "PHP", "Bootstrap", "Figma"],
   },
   {
     image: "9.png",
     title: "Trung Tâm Nhà Đất Đà Nẵng",
-    role: ["Fullstack Developer", "Wordpress"],
+    role: ["Full-Stack Developer", "WordPress"],
     link: "https://trungtamnhadatdanang.com/",
     descript:
       "Website bất động sản chuyên nghiệp tại Đà Nẵng, cung cấp thông tin mua bán, cho thuê nhà đất với giao diện hiện đại và tối ưu SEO.",
-    technology: ["Wordpress", "PHP", "JavaScript", "CSS"],
+    technology: ["WordPress", "PHP", "JavaScript", "CSS"],
   },
   {
     image: "10.png",
     title: "Vua Kiểng Bến Tre",
-    role: ["Frontend Developer", "Wordpress"],
+    role: ["Frontend Developer", "WordPress"],
     link: "https://vuakiengbentre.com/",
     descript:
       "Website giới thiệu và kinh doanh cây kiểng, cây cảnh tại Bến Tre với thiết kế thân thiện và dễ sử dụng.",
-    technology: ["Wordpress", "PHP", "JavaScript", "CSS"],
+    technology: ["WordPress", "PHP", "JavaScript", "CSS"],
   },
   {
     image: "11.png",
     title: "Cây Kiểng Sa Đéc",
-    role: ["Frontend Developer", "Wordpress"],
+    role: ["Frontend Developer", "WordPress"],
     link: "https://caykiengsadec.com/",
     descript:
       "Website giới thiệu và bán cây kiểng, hoa cảnh từ làng hoa Sa Đéc nổi tiếng, với giao diện đẹp mắt và trải nghiệm mượt mà.",
-    technology: ["Wordpress", "PHP", "JavaScript", "CSS"],
+    technology: ["WordPress", "PHP", "JavaScript", "CSS"],
   },
   {
     image: "12.png",
     title: "Pylo Herb",
-    role: ["Frontend Developer", "Wordpress"],
+    role: ["Frontend Developer", "WordPress"],
     link: "https://pyloherb.demogoldenbee.click/",
     descript:
       "Website giới thiệu sản phẩm thảo dược và chăm sóc sức khỏe, thiết kế hiện đại với trải nghiệm người dùng tối ưu.",
-    technology: ["Wordpress", "PHP", "JavaScript", "Tailwind"],
+    technology: ["WordPress", "PHP", "JavaScript", "Tailwind CSS"],
   },
   {
     image: "13.png",
-    title: "Da Tien Vua",
-    role: ["Fullstack Developer"],
+    title: "Đá Tiến Vua",
+    role: ["Full-Stack Developer"],
     link: "https://datienvua.com/",
     descript:
-      "Da Tien Vua - thuong hieu Viet duoc xay dung tren nen tang tu don vi san xuat va xuat khau da tu nhien hang dau Viet Nam.",
+      "Website giới thiệu thương hiệu Đá Tiến Vua và các sản phẩm đá tự nhiên. Chi tiết tính năng và số liệu kết quả cần bổ sung từ hồ sơ dự án.",
     technology: [
-      "Wordpress",
+      "WordPress",
       "PHP",
       "JavaScript",
       "SEO Technical",
@@ -257,27 +257,27 @@ export const ProjectData = [
   {
     image: "14.png",
     title: "3F Studio",
-    role: ["Fullstack Developer"],
+    role: ["Full-Stack Developer"],
     link: "https://3f.scvweb.io.vn/3d-models/",
     descript:
-      "3F Studio du an ban model so ve thiet ke tu dong, thanh toan online trong nuoc va quoc te.",
+      "3F Studio là dự án bán model số về thiết kế, có luồng thanh toán online trong nước và quốc tế. Chi tiết kết quả cần bổ sung từ hồ sơ dự án.",
     technology: [
-      "Wordpress",
+      "WordPress",
       "PHP",
       "Online Payment",
-      "Tailwind",
+      "Tailwind CSS",
       "PayOS",
-      "Paypal",
+      "PayPal",
     ],
   },
   {
     image: "15.png",
     title: "Nạp mực 247",
-    role: ["Fullstack Developer/SEO"],
+    role: ["Full-Stack Developer / SEO"],
     link: "https://napmuc247.vn/",
     descript:
-      "Napmuc247.vn - mot thanh vien chuyen trach dich vu cua ECOink (Muc in tiet kiem) - ra doi voi su menh cung cap giai phap nap muc may in tan noi TP.HCM chuyen nghiep, uy tin va toi uu chi phi nhat.",
-    technology: ["Wordpress", "Theme tự build", "SEO Technical", "SEO Content"],
+      "Website giới thiệu dịch vụ Nạp mực 247 tại TP.HCM. Chi tiết tính năng và kết quả SEO cần bổ sung từ hồ sơ dự án.",
+    technology: ["WordPress", "Theme tự build", "SEO Technical", "SEO Content"],
   },
   // {
   //   image: "16.png",

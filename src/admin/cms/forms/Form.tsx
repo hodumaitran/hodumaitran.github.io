@@ -61,7 +61,7 @@ export function Form<V extends FieldValues>({ form, onSubmit, children, classNam
   return (
     <FormProvider {...form}>
       <FormErrorContext.Provider value={formError}>
-        <form onSubmit={submit} noValidate className={className} aria-busy={isSubmitting || undefined}>
+        <form onSubmit={submit} noValidate className={cn("min-w-0", className)} aria-busy={isSubmitting || undefined}>
           {formError && (
             <p role="alert" className="mb-4 rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-[13px] text-danger">
               {formError}
@@ -175,7 +175,7 @@ export function FormSection({ title, description, children, columns = 1 }: { tit
         <h2 className="text-sm font-semibold text-zinc-900">{title}</h2>
         {description && <p className="mt-1 text-xs text-zinc-600">{description}</p>}
       </div>
-      <div className={cn("grid gap-4", columns === 2 && "sm:grid-cols-2")}>{children}</div>
+      <div className={cn("grid min-w-0 gap-4", columns === 2 && "sm:grid-cols-2")}>{children}</div>
     </section>
   );
 }
