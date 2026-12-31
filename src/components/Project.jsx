@@ -6,11 +6,11 @@ import PropTypes from "prop-types";
 import { useSite } from "../cms/public/useSite";
 import { getProjectMeta, PROJECT_CATEGORIES } from "../data/projectDetails";
 
-const FEATURED_SLUGS = ["vls-academy", "pharmartist", "golden-bee-mobile", "viet-anh-mini-app"];
+const FEATURED_SLUGS = ["vls-academy", "golden-bee-mobile", "pharmartist", "viet-anh-mini-app"];
 const INITIAL_DIRECTORY_LIMIT = 6;
 
-const ProjectCard = ({ project, featured = false }) => (
-  <motion.article className={`project-card editorial-card ${featured ? "editorial-card-featured" : ""}`} whileHover={{ y: -5 }} transition={{ duration: 0.2 }}>
+const ProjectCard = ({ project, featured = false, featuredLarge = false }) => (
+  <motion.article className={`project-card editorial-card ${featured ? "editorial-card-featured" : ""} ${featured ? (featuredLarge ? "featured-card-large" : "featured-card-small") : ""}`} whileHover={{ y: -5 }} transition={{ duration: 0.2 }}>
     <a className={`project-media ${project.category === "Mobile" ? "project-media-mobile" : ""}`} href={`#/project/${project.slug}`} onClick={() => sessionStorage.setItem("portfolio-card-scroll", String(window.scrollY))} aria-label={`Mở case study ${project.title}`}>
       {project.category === "Mobile" ? (
         <span className="device-frame"><img src={project.image} alt={project.title} loading={featured ? "eager" : "lazy"} width="420" height="720" /></span>
@@ -43,6 +43,7 @@ ProjectCard.propTypes = {
     description: PropTypes.string.isRequired,
   }).isRequired,
   featured: PropTypes.bool,
+  featuredLarge: PropTypes.bool,
 };
 
 export const Project = () => {
@@ -68,7 +69,7 @@ export const Project = () => {
         <p className="section-note">Những sản phẩm mình đã góp phần biến bài toán thật thành trải nghiệm có thể dùng mỗi ngày.</p>
       </div>
 
-      {featured.length > 0 && <div className="featured-projects">{featured.map((project) => <ProjectCard key={project.id} project={project} featured />)}</div>}
+      {featured.length > 0 && <div className="featured-projects">{featured.map((project, index) => <ProjectCard key={project.id} project={project} featured featuredLarge={index === 0} />)}</div>}
 
       <div className="project-directory">
         <div className="directory-header">
