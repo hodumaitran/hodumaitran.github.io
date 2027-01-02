@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useSite } from "../cms/public/useSite";
 import { useTheme } from "../contexts/ThemeContext";
+import { SkillIcon } from "./SkillIcon";
 
 export const Skill = () => {
   const { darkMode } = useTheme();
@@ -23,10 +24,10 @@ export const Skill = () => {
           return (
             <motion.article className="skill-group" key={group.id} whileHover={{ y: -3 }}>
               <div className="skill-group-heading"><span className="skill-index">{String(index + 1).padStart(2, "0")}</span><h3>{group.title}</h3></div>
-              <div className="lead-stack">{lead.map((skill) => <strong key={skill.id}>{skill.name}</strong>)}</div>
+              <div className="lead-stack">{lead.map((skill) => <strong key={skill.id} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><SkillIcon skill={skill} darkMode={darkMode} />{skill.name}</strong>)}</div>
               <div className="skill-tags">
                 {group.skills.filter((skill) => !leadIds.has(skill.id)).map((skill) => (
-                  <span className="skill-tag" key={skill.id}>{skill.url && <img src={darkMode && skill.darkUrl ? skill.darkUrl : skill.url} alt="" />} {skill.name}</span>
+                  <span className="skill-tag" key={skill.id}><SkillIcon skill={skill} darkMode={darkMode} /> {skill.name}</span>
                 ))}
               </div>
             </motion.article>
