@@ -7,7 +7,8 @@ import aboutFallback from "/src/assets/image/avatar1.jpg";
 import cvFallback from "/src/assets/file/CV_HoDuMaiTran.pdf";
 
 /* ------------------------------------------------------------------ types */
-export interface SiteSkill { id: string | number; name: string; url: string | null; darkUrl: string | null }
+export interface SiteSkill { id: string | number; name: string; url: string | null; darkUrl: string | null; featured?: boolean }
+export interface SiteSkillGroup { id: string; title: string; skills: SiteSkill[] }
 export interface SiteProject { id: string; slug?: string; title: string; roles: string[]; link: string; description: string; technologies: string[]; image: string; category?: string }
 export interface SiteTimelineItem { title: string; content: string; icon: IconDefinition; time: string; image: string }
 export interface SiteSocial { icon: IconDefinition; href: string; label: string; hero: boolean; contact: boolean; footer: boolean }
@@ -15,6 +16,7 @@ export interface Site {
   profile: { name: string; headline: string; intro: string; location: string; email: string; avatar: string };
   about: { heading: string; highlight: string; paragraphs: string[]; image: string; stats: Array<{ number: string; label: string }> };
   skills: SiteSkill[];
+  skillGroups: SiteSkillGroup[];
   projects: SiteProject[];
   timeline: SiteTimelineItem[];
   social: SiteSocial[];
@@ -41,6 +43,19 @@ const monthYear = (iso: unknown): string => {
 };
 
 /* --------------------------------------------------------------- fallback */
+const fallbackSkills: SiteSkill[] = staticSkills.map((s) => ({
+  id: s.id,
+  name: s.name,
+  url: new URL(`/src/assets/skills/${s.image}`, import.meta.url).href,
+  darkUrl: s.darkImage ? new URL(`/src/assets/skills/${s.darkImage}`, import.meta.url).href : null,
+}));
+const fallbackSkillGroups: SiteSkillGroup[] = [
+  { id: "frontend", title: "Frontend", names: ["HTML", "CSS/SCSS", "JavaScript", "TypeScript", "React", "Next.js", "React Native", "Tailwind CSS"] },
+  { id: "backend", title: "Backend", names: ["Node.js", "NestJS", "REST API", "Prisma ORM"] },
+  { id: "database", title: "Database", names: ["PostgreSQL", "MySQL", "MongoDB", "Redis"] },
+  { id: "tools", title: "DevOps & Tools", names: ["Git/GitHub", "Docker", "Postman", "Figma", "WordPress"] },
+].map(({ id, title, names }) => ({ id, title, skills: fallbackSkills.filter((skill) => names.includes(skill.name)) }));
+
 /** Built-in content: shown until the CMS has published a module (or when the backend is unreachable). */
 export const FALLBACK: Site = {
   profile: {
@@ -67,12 +82,8 @@ export const FALLBACK: Site = {
       { number: "3.82", label: "GPA tốt nghiệp" },
     ],
   },
-  skills: staticSkills.map((s) => ({
-    id: s.id,
-    name: s.name,
-    url: new URL(`/src/assets/skills/${s.image}`, import.meta.url).href,
-    darkUrl: s.darkImage ? new URL(`/src/assets/skills/${s.darkImage}`, import.meta.url).href : null,
-  })),
+  skills: fallbackSkills,
+  skillGroups: fallbackSkillGroups,
   projects: ProjectData.map((p, i) => ({
     id: String(i),
     slug: slugifyProject(p.title),
@@ -131,17 +142,25 @@ export function normalizeSite(payload: Json | null | undefined): Site {
 
   const skills = p.skills as Json | undefined;
   if (skills) {
-    site.skills = arr<Json>(skills.categories).flatMap((c) =>
-      arr<Json>(c.skills).map((s) => {
-        const builtin = skillIconUrls(str(s.icon) || null);
-        return {
-          id: str(s.slug),
-          name: str(s.name),
-          url: mUrl(s.icon_media, builtin.url),
-          darkUrl: mUrl(s.icon_dark_media, builtin.darkUrl),
-        };
-      }),
-    );
+    site.skillGroups = arr<Json>(skills.categories)
+      .filter((category) => category.visible !== false)
+      .map((category) => ({
+        id: str(category.slug),
+        title: str(category.name),
+        skills: arr<Json>(category.skills)
+          .filter((skill) => skill.visible !== false)
+          .map((skill) => {
+            const builtin = skillIconUrls(str(skill.icon) || null);
+            return {
+              id: str(skill.slug),
+              name: str(skill.name),
+              url: mUrl(skill.icon_media, builtin.url),
+              darkUrl: mUrl(skill.icon_dark_media, builtin.darkUrl),
+              featured: skill.featured === true,
+            };
+          }),
+      }));
+    site.skills = site.skillGroups.flatMap((group) => group.skills);
   }
 
   const projects = p.projects as Json | undefined;
