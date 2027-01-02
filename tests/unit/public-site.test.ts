@@ -20,6 +20,18 @@ describe("normalizeSite", () => {
     expect(site).toEqual(FALLBACK);
   });
 
+  it("preserves published skill groups, order, feature flags, and visible skills without fallback leakage", () => {
+    const site = normalizeSite({ skills: { categories: [
+      { slug: "ai", name: "AI", skills: [{ slug: "qwen", name: "Qwen", featured: true }, { slug: "ollama", name: "Ollama" }, { slug: "hidden", name: "Hidden", visible: false }] },
+      { slug: "db", name: "Database", skills: [{ slug: "neon", name: "Neon PostgreSQL" }] },
+      { slug: "ignored", name: "Hidden category", visible: false, skills: [{ slug: "no", name: "No" }] },
+    ] } });
+    expect(site.skillGroups.map((g) => g.title)).toEqual(["AI", "Database"]);
+    expect(site.skills.map((s) => s.name)).toEqual(["Qwen", "Ollama", "Neon PostgreSQL"]);
+    expect(site.skillGroups[0].skills[0].featured).toBe(true);
+    expect(normalizeSite({ skills: { categories: [] } }).skillGroups).toEqual([]);
+  });
+
   it("builds one timeline from experience, education and awards, newest first, with the original date labels", () => {
     const site = normalizeSite({
       experience: {
