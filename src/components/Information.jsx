@@ -5,6 +5,7 @@ import { useSite } from "../cms/public/useSite";
 
 export const Information = () => {
   const { profile, social, resumes, projects } = useSite();
+  const roles = profile.headline.split("|").map((role) => role.trim()).filter(Boolean);
   const heroSocial = social.filter((item) => item.hero);
   const cv = resumes.find((resume) => resume.language === "vi") ?? resumes[0];
   const stats = [
@@ -25,10 +26,10 @@ export const Information = () => {
             Mai Trân<span className="hero-title-dot">.</span>
           </motion.h1>
           <motion.p className="hero-position" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.14 }}>
-            <span className="hero-role">Full-Stack Developer</span> <span className="hero-separator" aria-hidden="true">|</span> <span className="hero-role">Software Engineer</span>
+            {roles.map((role, index) => <span key={index}>{index > 0 && <span className="hero-separator" aria-hidden="true"> | </span>}<span className="hero-role">{role}</span></span>)}
           </motion.p>
           <motion.p className="hero-intro" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.2 }}>
-            Mình xây dựng web, mobile và các sản phẩm có AI từ bài toán thật — chú trọng kiến trúc rõ ràng, trải nghiệm dễ dùng và khả năng vận hành ổn định.
+            {profile.intro}
           </motion.p>
           <motion.div className="hero-meta" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.24 }}>
             <span><FontAwesomeIcon icon={faMapMarkerAlt} aria-hidden="true" /> {profile.location}</span>
