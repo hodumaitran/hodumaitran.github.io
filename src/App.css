@@ -127,7 +127,6 @@ body.dark .social-icon { border-color: var(--dark-line); color: #f4f5ff; backgro
 .hero-portrait-frame { position: relative; width: min(100%, 390px); padding: 12px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface-2); transform: rotate(2.5deg); }
 body.dark .hero-portrait-frame { border-color: var(--dark-line); background: #1a2343; }
 .hero-portrait { display: block; width: 100%; aspect-ratio: .88; object-fit: cover; border-radius: 12px; transform: rotate(-2.5deg); filter: saturate(.92); }
-.portrait-note { position: absolute; right: 20px; bottom: 22px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; color: white; background: rgba(12,19,40,.78); font: 600 10px/1.1 ui-monospace, SFMono-Regular, Consolas, monospace; transform: rotate(-2.5deg); }
 .quick-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 76px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 body.dark .quick-stats { border-color: var(--dark-line); }
 .quick-stat { padding: 22px 24px; border-right: 1px solid var(--line); }

@@ -45,7 +45,6 @@ export const Information = () => {
         <motion.div className="hero-portrait-wrap" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.12 }}>
           <div className="hero-portrait-frame">
             <img src={profile.avatar} alt="Ảnh chân dung Mai Trân" className="hero-portrait" width="520" height="590" fetchPriority="high" />
-            <span className="portrait-note">shipping with intent ↗</span>
           </div>
         </motion.div>
       </div>
