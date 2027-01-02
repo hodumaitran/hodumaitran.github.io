@@ -1,8 +1,8 @@
-export const PROJECT_CATEGORIES = ["Tất cả", "Web", "Mobile", "AI", "WordPress/SEO"];
+export const PROJECT_CATEGORIES = ["Tất cả", "Website", "Mobile", "AI"];
 
 const DETAIL_COPY = {
   "vls-academy": {
-    category: "Web", eyebrow: "Case study · EdTech", status: "Đang vận hành / cần cập nhật số liệu kiểm chứng",
+    category: "Website", eyebrow: "Case study · EdTech", status: "Đang vận hành / cần cập nhật số liệu kiểm chứng",
     summary: "Xây dựng một LMS có thể vận hành như một sản phẩm thật: rõ quyền, rõ luồng mua, rõ trải nghiệm học.",
     problem: "Đội ngũ cần một nơi quản lý nội dung, bán khóa học và theo dõi tiến độ học tập trong cùng một hệ thống thay vì ghép nhiều công cụ rời rạc.",
     role: "Full-Stack Developer · phụ trách kiến trúc luồng chính, giao diện và tích hợp dịch vụ.",
@@ -41,9 +41,9 @@ export const getProjectCategory = (project) => {
   const title = project.title.toLowerCase();
   const technologies = project.technologies.join(" ").toLowerCase();
   if (title.includes("pharmartist") || technologies.includes("gemini") || technologies.includes("langchain")) return "AI";
-  if (technologies.includes("wordpress") || technologies.includes("seo")) return "WordPress/SEO";
-  if (technologies.includes("react native") || title.includes("mini app") || title.includes("mobile")) return "Mobile";
-  return "Web";
+  if (technologies.includes("wordpress") || technologies.includes("seo")) return "Website";
+  if (/react native|mobile app|\b(ios|ipados|android)\b/.test(technologies) || title.includes("mini app") || title.includes("mobile")) return "Mobile";
+  return "Website";
 };
 
 export const getProjectMeta = (project) => {

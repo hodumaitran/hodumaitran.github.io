@@ -25,7 +25,7 @@ export const Information = () => {
             Mai Trân<span className="hero-title-dot">.</span>
           </motion.h1>
           <motion.p className="hero-position" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.14 }}>
-            Full-Stack Developer <span aria-hidden="true">|</span> Software Engineer
+            <span className="hero-role">Full-Stack Developer</span> <span className="hero-separator" aria-hidden="true">|</span> <span className="hero-role">Software Engineer</span>
           </motion.p>
           <motion.p className="hero-intro" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.2 }}>
             Mình xây dựng web, mobile và các sản phẩm có AI từ bài toán thật — chú trọng kiến trúc rõ ràng, trải nghiệm dễ dùng và khả năng vận hành ổn định.

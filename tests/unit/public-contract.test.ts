@@ -3,9 +3,10 @@ import { getProjectCta, getProjectMeta, PROJECT_CATEGORIES } from "../../src/dat
 
 describe("public portfolio contracts", () => {
   it("keeps all supported filter categories and maps projects to a real category", () => {
-    expect(PROJECT_CATEGORIES).toEqual(["Tất cả", "Web", "Mobile", "AI", "WordPress/SEO"]);
+    expect(PROJECT_CATEGORIES).toEqual(["Tất cả", "Website", "Mobile", "AI"]);
     expect(getProjectMeta({ title: "Pharmartist", technologies: ["Gemini API"], roles: [], link: "" }).category).toBe("AI");
-    expect(getProjectMeta({ title: "THS Pickleball", technologies: ["WordPress"], roles: [], link: "" }).category).toBe("WordPress/SEO");
+    expect(getProjectMeta({ title: "THS Pickleball", technologies: ["WordPress"], roles: [], link: "" }).category).toBe("Website");
+    expect(getProjectMeta({ title: "VLS Academy", technologies: ["Next.js"], roles: [], link: "" }).category).toBe("Website");
   });
 
   it("uses an honest CTA label for the link type", () => {

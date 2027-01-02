@@ -75,7 +75,6 @@ function App() {
         <Header />
         <main id="main-content" className="public-shell">
           <Information />
-          <div className="section-divider" />
           <section id="project"><Project /></section>
           <div className="section-divider" />
           <section id="timeline"><Timeline /></section>

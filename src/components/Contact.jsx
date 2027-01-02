@@ -32,7 +32,7 @@ export const Contact = () => {
 
   const onSubmit = async (data) => {
     if (!hasEmailJsConfig) {
-      setSubmitStatus({ type: "info", message: "Form gửi tự động đang tạm tắt. Vui lòng dùng email bên dưới để liên hệ trực tiếp." });
+      setSubmitStatus({ type: "info", message: "Form gửi tự động đang tạm tắt. Vui lòng dùng email phía trên để liên hệ trực tiếp." });
       return;
     }
     if (isSubmitting) return;
@@ -43,7 +43,7 @@ export const Contact = () => {
       reset();
     } catch (error) {
       console.error("Contact form failed", error);
-      setSubmitStatus({ type: "error", message: "Không gửi được tin nhắn lúc này. Vui lòng dùng email trực tiếp bên dưới." });
+      setSubmitStatus({ type: "error", message: "Không gửi được tin nhắn lúc này. Vui lòng dùng email trực tiếp phía trên." });
     } finally { setIsSubmitting(false); }
   };
 
